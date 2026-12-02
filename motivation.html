@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Motivation - Winners Bridge Education Training Center</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Header Brand with Logo */
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .header-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #93c5fd;
+      background: #ffffff;
+    }
+
+    /* Big Motivational Hero */
+    .mot-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 46px 26px;
+      border-radius: 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 14px 32px rgba(29, 78, 216, 0.28);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      text-align: center;
+    }
+
+    .mot-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(191, 219, 254, 0.4);
+    }
+
+    .mot-hero h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .mot-hero p {
+      max-width: 780px;
+      margin: 0 auto;
+      color: #eff6ff;
+      font-size: 1.03rem;
+      line-height: 1.7;
+    }
+
+    /* Big Feature Quote Banner */
+    .big-quote-box {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-left: 8px solid #1d4ed8;
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.09);
+    }
+
+    .big-quote-box blockquote {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .big-quote-box cite {
+      display: block;
+      font-style: normal;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    /* Long-Form Motivational Essays Grid */
+    .essay-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .essay-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      border: 1px solid #dbeafe;
+      border-top: 5px solid #2563eb;
+      box-shadow: 0 7px 20px rgba(30, 58, 138, 0.07);
+    }
+
+    .essay-tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .essay-card h2 {
+      color: #0f172a;
+      font-size: 1.38rem;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .essay-card p {
+      color: #334155;
+      font-size: 0.98rem;
+      line-height: 1.78;
+      margin-bottom: 14px;
+    }
+
+    .essay-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Section Title */
+    .section-title-bar {
+      margin: 34px 0 18px 0;
+    }
+
+    .section-title-bar h2 {
+      color: #1e3a8a;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .section-title-bar p {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    /* Daily Mindset Cards */
+    .mindset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .mindset-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid #dbeafe;
+      border-left: 5px solid #0284c7;
+      box-shadow: 0 5px 16px rgba(29, 78, 216, 0.07);
+    }
+
+    .mindset-num {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mindset-card h3 {
+      color: #0f172a;
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .mindset-card p {
+      color: #334155;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    /* Quotes Collection Grid */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .quote-tile {
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 5px 16px rgba(29, 78, 216, 0.07);
+    }
+
+    .quote-tile p {
+      color: #0f172a;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .quote-tile span {
+      display: block;
+      color: #1d4ed8;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Final Action Banner */
+    .mot-cta {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #0284c7 100%);
+      color: #ffffff;
+      padding: 34px 24px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(29, 78, 216, 0.25);
+    }
+
+    .mot-cta h2 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .mot-cta p {
+      color: #e0f2fe;
+      max-width: 680px;
+      margin: 0 auto 20px auto;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .mot-btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #1e3a8a;
+      padding: 13px 26px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .mot-btn:hover {
+      background: #dbeafe;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-box">
+        <img src="logo.png" alt="Winners Bridge Logo" class="header-logo" />
+        <span>WINNERS BRIDGE</span>
+      </a>
+      <nav>
+        <a href="index.html">1. Welcome</a>
+        <a href="about.html">2. About & Courses</a>
+        <a href="register.html">3. Register</a>
+        <a href="fee.html">4. Paid Fee</a>
+        <a href="ceo.html">5. CEO & Instructor</a>
+        <a href="motivation.html" class="active">6. Motivation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Big Hero Banner -->
+    <section class="mot-hero">
+      <span class="mot-kicker">MINDSET &bull; COURAGE &bull; CONSISTENCY &bull; SUCCESS</span>
+      <h1>Build Your Future One Step at a Time</h1>
+      <p>
+        Every great achievement starts with a decision to begin, the patience to keep practicing, and the courage not to quit when learning feels slow. Let this page renew your energy, focus, and belief in what you can become.
+      </p>
+    </section>
+
+    <!-- Highlighted Quote -->
+    <section class="big-quote-box">
+      <blockquote>
+        "You do not need to speak a language or master a skill overnight to prove your worth. You only need to show up today, learn one more word, speak one more sentence, and refuse to surrender to fear."
+      </blockquote>
+      <cite>— Winners Bridge Education Training Center</cite>
+    </section>
+
+    <!-- Deep Motivational Readings -->
+    <section class="essay-stack">
+      <article class="essay-card">
+        <span class="essay-tag">01 &bull; THE POWER OF SMALL DAILY STEPS</span>
+        <h2>Why Consistency Beats Sudden Bursts of Effort</h2>
+        <p>
+          Many students start a new course with huge excitement on the first day, study intensely for two days, and then feel discouraged when progress is not instant. Real transformation rarely happens in a single giant leap; it is built through steady, repeatable daily habits. Practicing for thirty focused minutes every day is far stronger than studying for five hours once in a while and stopping.
+        </p>
+        <p>
+          Think of a bridge being built across a wide river. Workers do not drop the entire bridge from the sky in one moment. They place one pillar, one beam, and one section after another until the path connects both sides. Your learning journey works the exact same way. Every new vocabulary word you review, every grammar rule you apply in a sentence, and every speaking exercise you join adds another strong stone to your bridge.
+        </p>
+        <p>
+          Do not measure today only by how far you are from mastery. Measure today by whether you moved forward even a little from yesterday. Small steps repeated consistently turn difficulty into familiarity and hesitation into strength.
+        </p>
+      </article>
+
+      <article class="essay-card">
+        <span class="essay-tag">02 &bull; OVERCOMING FEAR OF MISTAKES</span>
+        <h2>Mistakes Are Proof That You Are Trying</h2>
+        <p>
+          One of the biggest obstacles to learning a new language or skill is the fear of sounding imperfect or making a mistake in front of others. Many learners stay silent because they want their very first sentence to sound flawless. Yet perfection is not the starting line of learning—it is the result of practicing through errors.
+        </p>
+        <p>
+          When you mispronounce a word, choose the wrong tense, or pause while searching for the right expression, nothing is lost. Feedback shows you what to refine next. Every confident speaker you admire once stumbled over basic phrases, asked questions, and learned from correction.
+        </p>
+        <p>
+          Replace embarrassment with curiosity. Instead of asking, "What if I make a mistake?" ask, "What will I learn by trying this sentence right now?" Courage grows every time you speak even when your voice trembles a little.
+        </p>
+      </article>
+
+      <article class="essay-card">
+        <span class="essay-tag">03 &bull; DISCIPLINE WHEN MOTIVATION FADES</span>
+        <h2>Turning Feelings Into Discipline and Purpose</h2>
+        <p>
+          Feelings change with weather, tiredness, busy schedules, and stress. There will be mornings when you feel energized and ready to conquer your goals, and there will be days when you feel tired or uninspired. If you wait only for high emotion to act, your progress will depend on chance.
+        </p>
+        <p>
+          Discipline is the quiet commitment you keep when excitement fades. It means opening your notebook, joining your class, reviewing your lessons, and staying connected to your goal even on ordinary days. Discipline protects your future self from regret.
+        </p>
+        <p>
+          Remember why you started: to expand your opportunities, express your ideas clearly, strengthen your confidence, and create a brighter future for yourself and your family. Let purpose guide you on the days when feelings feel low.
+        </p>
+      </article>
+    </section>
+
+    <!-- 6 Practical Mindset Rules -->
+    <div class="section-title-bar">
+      <h2>Six Mindset Rules for Every Learner</h2>
+      <p>Practical habits to keep your focus sharp and your spirit strong</p>
+    </div>
+
+    <section class="mindset-grid">
+      <div class="mindset-card">
+        <span class="mindset-num">RULE 01</span>
+        <h3>Own Your Learning</h3>
+        <p>
+          Teachers guide and explain, but real growth happens when you actively practice, ask questions, and review on your own.
+        </p>
+      </div>
+
+      <div class="mindset-card">
+        <span class="mindset-num">RULE 02</span>
+        <h3>Progress Over Perfection</h3>
+        <p>
+          Aim to be clearer and bolder this week than you were last week. Steady progress always wins over waiting for perfection.
+        </p>
+      </div>
+
+      <div class="mindset-card">
+        <span class="mindset-num">RULE 03</span>
+        <h3>Protect Your Focus</h3>
+        <p>
+          Give your undivided attention during study and practice sessions. Distractions steal time that your future self needs.
+        </p>
+      </div>
+
+      <div class="mindset-card">
+        <span class="mindset-num">RULE 04</span>
+        <h3>Learn From Every Challenge</h3>
+        <p>
+          Difficult topics are not walls meant to stop you; they are training weights designed to make your mind stronger.
+        </p>
+      </div>
+
+      <div class="mindset-card">
+        <span class="mindset-num">RULE 05</span>
+        <h3>Surround Yourself With Growth</h3>
+        <p>
+          Stay close to people, habits, and environments that encourage hard work, respect, and continuous improvement.
+        </p>
+      </div>
+
+      <div class="mindset-card">
+        <span class="mindset-num">RULE 06</span>
+        <h3>Never Quit Before You See It Through</h3>
+        <p>
+          Many people stop right before the breakthrough. Stay patient, stay consistent, and finish what you began.
+        </p>
+      </div>
+    </section>
+
+    <!-- More Motivational Quotes -->
+    <div class="section-title-bar">
+      <h2>Words to Keep You Moving Forward</h2>
+      <p>Short reminders whenever you need a spark of encouragement</p>
+    </div>
+
+    <section class="quotes-grid">
+      <div class="quote-tile">
+        <p>"A new language is a new window through which you can see the world, connect with people, and share your voice."</p>
+        <span>&mdash; Global Opportunity</span>
+      </div>
+
+      <div class="quote-tile">
+        <p>"Hard work today buys freedom, confidence, and readiness for the opportunities of tomorrow."</p>
+        <span>&mdash; Long-Term Vision</span>
+      </div>
+
+      <div class="quote-tile">
+        <p>"Falling behind for a day is not failure; refusing to get back up is what holds you back."</p>
+        <span>&mdash; Resilience</span>
+      </div>
+
+      <div class="quote-tile">
+        <p>"Confidence does not arrive before you start—it is built while you are doing the work."</p>
+        <span>&mdash; Action &amp; Growth</span>
+      </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section class="mot-cta">
+      <h2>Your Next Chapter Starts Now</h2>
+      <p>
+        Believe in your ability to grow. Whether you are starting from the basics or pushing toward advanced fluency, take action today at <strong>Winners Bridge Education Training Center</strong>.
+      </p>
+      <a href="register.html" class="mot-btn">Start or Complete Your Registration</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Winners Bridge Education Training Center. All rights reserved.</p>
+  </footer>
+</body>
+</html>

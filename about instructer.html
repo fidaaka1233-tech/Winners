@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. CEO & Instructor - Winners Bridge Education Training Center</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Header Brand with Logo */
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .header-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #93c5fd;
+      background: #ffffff;
+    }
+
+    /* Hero Banner */
+    .team-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #0284c7 100%);
+      color: #ffffff;
+      padding: 38px 24px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 14px 30px rgba(29, 78, 216, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+    }
+
+    .team-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      border: 1px solid rgba(191, 219, 254, 0.35);
+    }
+
+    .team-hero h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .team-hero p {
+      color: #eff6ff;
+      max-width: 740px;
+      font-size: 0.96rem;
+    }
+
+    /* Two-Card Leadership & Teaching Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .member-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      border: 1px solid #dbeafe;
+      border-top: 6px solid #1d4ed8;
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(29, 78, 216, 0.13);
+    }
+
+    .member-top {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .member-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 1.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px auto;
+      border: 3px solid #93c5fd;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.2);
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .member-card h2 {
+      color: #0f172a;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .member-subtitle {
+      color: #1d4ed8;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .member-bio {
+      color: #334155;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .member-highlights {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .member-highlights strong {
+      display: block;
+      color: #1e3a8a;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .member-highlights ul {
+      margin-left: 18px;
+      color: #1e293b;
+      font-size: 0.88rem;
+    }
+
+    .member-highlights li {
+      margin-bottom: 4px;
+    }
+
+    /* Message Box */
+    .leadership-note {
+      background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #93c5fd;
+      border-left: 6px solid #1d4ed8;
+      padding: 24px;
+      border-radius: 16px;
+    }
+
+    .leadership-note h3 {
+      color: #1e3a8a;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .leadership-note p {
+      color: #1e293b;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .next-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .next-btn:hover {
+      opacity: 0.94;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-box">
+        <img src="logo.png" alt="Winners Bridge Logo" class="header-logo" />
+        <span>WINNERS BRIDGE</span>
+      </a>
+      <nav>
+        <a href="index.html">1. Welcome</a>
+        <a href="about.html">2. About & Courses</a>
+        <a href="register.html">3. Register</a>
+        <a href="fee.html">4. Paid Fee</a>
+        <a href="ceo.html" class="active">5. CEO & Instructor</a>
+        <a href="motivation.html">6. Motivation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="team-hero">
+      <span class="team-kicker">LEADERSHIP & FACULTY • WINNERS BRIDGE</span>
+      <h1>About CEO, Instructor & Teacher</h1>
+      <p>
+        Meet the leadership and teaching team guiding students at <strong>Winners Bridge Education Training Center</strong> toward strong language fluency, practical skills, and confidence.
+      </p>
+    </section>
+
+    <section class="team-grid">
+      <!-- CEO & Instructor: Kenani Qamar -->
+      <article class="member-card">
+        <div>
+          <div class="member-top">
+            <div class="member-avatar">KQ</div>
+            <span class="role-badge">CEO & INSTRUCTOR</span>
+            <h2>Kenani Qamar</h2>
+            <div class="member-subtitle">Chief Executive Officer & Lead Instructor</div>
+          </div>
+
+          <p class="member-bio">
+            <strong>Kenani Qamar</strong> leads <strong>Winners Bridge Education Training Center</strong> as CEO and Instructor, setting the academic vision, structured training standards, and supportive learning environment for every student.
+          </p>
+        </div>
+
+        <div class="member-highlights">
+          <strong>Key Responsibilities & Focus</strong>
+          <ul>
+            <li>Overall leadership and direction of Winners Bridge</li>
+            <li>Structured language & skill instruction</li>
+            <li>Student progress mentoring and confidence building</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Teacher: Urjii Muhammed -->
+      <article class="member-card">
+        <div>
+          <div class="member-top">
+            <div class="member-avatar">UM</div>
+            <span class="role-badge">TEACHER</span>
+            <h2>Urjii Muhammed</h2>
+            <div class="member-subtitle">Faculty Teacher</div>
+          </div>
+
+          <p class="member-bio">
+            <strong>Urjii Muhammed</strong> serves as a dedicated Teacher at <strong>Winners Bridge Education Training Center</strong>, helping learners practice speaking, grammar, vocabulary, and everyday communication step by step.
+          </p>
+        </div>
+
+        <div class="member-highlights">
+          <strong>Classroom & Student Support</strong>
+          <ul>
+            <li>Interactive lessons and guided daily practice</li>
+            <li>Clear explanations and constructive feedback</li>
+            <li>Encouraging active participation in every session</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="leadership-note">
+      <h3>Committed to Student Success</h3>
+      <p>
+        Under the leadership of <strong>Kenani Qamar</strong> (CEO & Instructor) and with dedicated teaching by <strong>Urjii Muhammed</strong>, Winners Bridge Education Training Center helps every learner build skills that last.
+      </p>
+      <a href="motivation.html" class="next-btn">Continue to Motivation (Page 6)</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Winners Bridge Education Training Center. All rights reserved.</p>
+  </footer>
+</body>
+</html>

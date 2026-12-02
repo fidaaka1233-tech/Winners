@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Register - Winners Bridge Education Training Center</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Header Brand with Logo */
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .header-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #93c5fd;
+      background: #ffffff;
+    }
+
+    /* Top Banner */
+    .reg-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #0284c7 100%);
+      color: #ffffff;
+      padding: 36px 24px;
+      border-radius: 20px;
+      margin-bottom: 26px;
+      box-shadow: 0 14px 30px rgba(29, 78, 216, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+    }
+
+    .reg-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      border: 1px solid rgba(191, 219, 254, 0.35);
+    }
+
+    .reg-hero h1 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+    }
+
+    .reg-hero p {
+      color: #eff6ff;
+      max-width: 720px;
+      font-size: 0.96rem;
+    }
+
+    /* Two-Column Layout */
+    .reg-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .reg-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .reg-card, .info-panel {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 26px;
+      border: 1px solid #dbeafe;
+      box-shadow: 0 8px 22px rgba(29, 78, 216, 0.08);
+    }
+
+    .reg-card h2, .info-panel h2 {
+      color: #1e3a8a;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: #0f172a;
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #1d4ed8;
+      background: #ffffff;
+    }
+
+    .payment-note {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #1d4ed8;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
+
+    .payment-note strong {
+      color: #1e3a8a;
+    }
+
+    .preview-box {
+      margin-top: 10px;
+      display: none;
+      text-align: center;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px dashed #93c5fd;
+    }
+
+    .preview-box img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(29, 78, 216, 0.25);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Status Box */
+    .status-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .status-pending {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      display: block;
+    }
+
+    .status-success {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+      display: block;
+    }
+
+    .status-rejected {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      display: block;
+    }
+
+    .status-error {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+      display: block;
+    }
+
+    .step-item {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .step-item strong {
+      display: block;
+      color: #1e3a8a;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .step-item span {
+      color: #475569;
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-box">
+        <img src="logo.png" alt="Winners Bridge Logo" class="header-logo" />
+        <span>WINNERS BRIDGE</span>
+      </a>
+      <nav>
+        <a href="index.html">1. Welcome</a>
+        <a href="about.html">2. About & Courses</a>
+        <a href="register.html" class="active">3. Register</a>
+        <a href="fee.html">4. Paid Fee</a>
+        <a href="ceo.html">5. CEO & Instructor</a>
+        <a href="motivation.html">6. Motivation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="reg-hero">
+      <span class="reg-kicker">STUDENT REGISTRATION • OWNER TELEGRAM APPROVAL</span>
+      <h1>Student Registration</h1>
+      <p>
+        Fill in your details, choose your course, attach a clear photo of your payment receipt (Telebirr, CBE, or Bank Account), and submit. Once the owner replies <strong>accept</strong> on Telegram, your status updates to <strong>You successfully registered!</strong>
+      </p>
+    </section>
+
+    <div class="reg-layout">
+      <!-- Registration Form -->
+      <section class="reg-card">
+        <h2>Registration Form</h2>
+
+        <form id="regForm" onsubmit="submitRegistration(event)">
+          <div class="form-group">
+            <label for="studentName">Name of Student (Full Name)</label>
+            <input type="text" id="studentName" placeholder="Enter student full name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="studentPhone">Student Phone</label>
+            <input type="tel" id="studentPhone" placeholder="e.g. 09..." required />
+          </div>
+
+          <div class="form-group">
+            <label for="parentPhone">Parent Phone</label>
+            <input type="tel" id="parentPhone" placeholder="e.g. 09..." required />
+          </div>
+
+          <div class="form-group">
+            <label for="courseSelect">Course You Want to Take</label>
+            <select id="courseSelect" required>
+              <option value="">-- Select a Course --</option>
+              <optgroup label="Language Courses">
+                <option value="English Language Course (Complete Curriculum)">English Language Course (Complete Curriculum)</option>
+                <option value="English - Foundation & Spoken English">English - Foundation & Spoken English</option>
+                <option value="English - Grammar, Writing & Fluency">English - Grammar, Writing & Fluency</option>
+                <option value="English - Exam Prep (IELTS / TOEFL / Proficiency)">English - Exam Prep (IELTS / TOEFL / Proficiency)</option>
+                <option value="Turkish Language Course (A1 - C2 & Grammar)">Turkish Language Course (A1 - C2 & Grammar)</option>
+                <option value="Turkish - Speaking, Vocabulary & TÖMER">Turkish - Speaking, Vocabulary & TÖMER</option>
+                <option value="Arabic Language Course (82 Topics & Conversation)">Arabic Language Course (82 Topics & Conversation)</option>
+              </optgroup>
+              <optgroup label="Computer & Development Courses">
+                <option value="Basic Computer Skills (30 Practical Topics)">Basic Computer Skills (30 Practical Topics)</option>
+                <option value="Personal & Professional Development Courses">Personal & Professional Development Courses</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="regDate">Registration Date (Guyyaa Galmaa'e)</label>
+            <input type="date" id="regDate" required />
+          </div>
+
+          <div class="payment-note">
+            <strong>Payment Receipt Requirement:</strong> Pay via <strong>Telebirr</strong>, <strong>CBE</strong>, or <strong>Bank Account</strong>, take a clear photo of the receipt, and upload it below.
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMethod">Paid Through (Telebirr / CBE / Account)</label>
+            <select id="paymentMethod" required>
+              <option value="">-- Select Payment Method --</option>
+              <option value="Telebirr">Telebirr</option>
+              <option value="CBE">CBE (Commercial Bank of Ethiopia)</option>
+              <option value="Bank Account">Bank Account</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="receiptPhoto">Receipt Photo (Take Photo / Upload Image)</label>
+            <input type="file" id="receiptPhoto" accept="image/*" capture="environment" onchange="previewReceipt(event)" required />
+            <div id="previewBox" class="preview-box">
+              <img id="receiptPreviewImg" alt="Receipt Preview" />
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="submit-btn">Send Registration & Receipt to Telegram</button>
+        </form>
+
+        <div id="statusBox" class="status-box"></div>
+      </section>
+
+      <!-- How Verification Works -->
+      <aside class="info-panel">
+        <h2>How Approval Works</h2>
+
+        <div class="step-item">
+          <strong>1. Student Submits Form & Receipt</strong>
+          <span>Student enters details, picks a course and date, selects Telebirr/CBE/Account, and attaches the receipt photo.</span>
+        </div>
+
+        <div class="step-item">
+          <strong>2. Sent to Owner Telegram</strong>
+          <span>The bot sends the receipt photo and student details (with Code <code>WB-XXXX</code>) to Telegram Chat ID <code>8451247230</code>.</span>
+        </div>
+
+        <div class="step-item">
+          <strong>3. Owner Types "accept" on Telegram</strong>
+          <span>Reply to the student message on Telegram with <strong>accept</strong> (or <strong>accept WB-XXXX</strong>) to display <strong>You successfully registered!</strong> on this page.</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Winners Bridge Education Training Center. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const BOT_TOKEN = "9062681544:AAGK66hhGtDDSx4Gs6G-mSAEpanB3KL8ACA";
+    const OWNER_CHAT_ID = "8451247230";
+
+    let pollTimer = null;
+
+    document.getElementById("regDate").valueAsDate = new Date();
+
+    function previewReceipt(event) {
+      const file = event.target.files[0];
+      const previewBox = document.getElementById("previewBox");
+      const previewImg = document.getElementById("receiptPreviewImg");
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImg.src = e.target.result;
+          previewBox.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        previewBox.style.display = "none";
+      }
+    }
+
+    async function submitRegistration(event) {
+      event.preventDefault();
+
+      const submitBtn = document.getElementById("submitBtn");
+      const statusBox = document.getElementById("statusBox");
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentPhone = document.getElementById("studentPhone").value.trim();
+      const parentPhone = document.getElementById("parentPhone").value.trim();
+      const course = document.getElementById("courseSelect").value;
+      const regDate = document.getElementById("regDate").value;
+      const paymentMethod = document.getElementById("paymentMethod").value;
+      const receiptFile = document.getElementById("receiptPhoto").files[0];
+
+      if (!receiptFile) {
+        statusBox.className = "status-box status-error";
+        statusBox.innerHTML = "Please attach a receipt photo before submitting.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending to Telegram...";
+
+      const regCode = "WB-" + Math.floor(1000 + Math.random() * 9000);
+
+      const captionText =
+        `🎓 <b>NEW STUDENT REGISTRATION</b>\n` +
+        `━━━━━━━━━━━━━━━━━━\n` +
+        `🆔 <b>Code:</b> <code>${regCode}</code>\n` +
+        `👤 <b>Name of Student:</b> ${studentName}\n` +
+        `📱 <b>Student Phone:</b> ${studentPhone}\n` +
+        `👨‍👩‍👧 <b>Parent Phone:</b> ${parentPhone}\n` +
+        `📚 <b>Course:</b> ${course}\n` +
+        `📅 <b>Registration Date:</b> ${regDate}\n` +
+        `💳 <b>Paid Via:</b> ${paymentMethod}\n` +
+        `━━━━━━━━━━━━━━━━━━\n` +
+        `Owner: Reply to this message with <code>accept</code> to approve.`;
+
+      try {
+        const formData = new FormData();
+        formData.append("chat_id", OWNER_CHAT_ID);
+        formData.append("photo", receiptFile);
+        formData.append("caption", captionText);
+        formData.append("parse_mode", "HTML");
+
+        const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (data.ok) {
+          const sentMsgId = data.result && data.result.message_id ? data.result.message_id : null;
+
+          localStorage.setItem("wb_pending_reg", JSON.stringify({
+            regCode,
+            sentMsgId,
+            studentName,
+            course,
+            regDate,
+            paymentMethod,
+            status: "pending"
+          }));
+
+          statusBox.className = "status-box status-pending";
+          statusBox.innerHTML =
+            `<strong>Sent to Telegram (${regCode}) — Waiting for Owner Approval</strong><br>` +
+            `Student: <strong>${studentName}</strong> | Course: <strong>${course}</strong><br>` +
+            `Waiting for the center owner to reply <strong>accept</strong> on Telegram...`;
+
+          document.getElementById("regForm").reset();
+          document.getElementById("regDate").valueAsDate = new Date();
+          document.getElementById("previewBox").style.display = "none";
+
+          startOwnerApprovalCheck(regCode, studentName, sentMsgId);
+        } else {
+          statusBox.className = "status-box status-error";
+          statusBox.innerHTML =
+            `<strong>Failed to send to Telegram.</strong><br>` +
+            `Details: ${data.description || "Check your internet connection or bot settings."}`;
+        }
+      } catch (error) {
+        statusBox.className = "status-box status-error";
+        statusBox.innerHTML =
+          `<strong>Network Error:</strong> Could not reach Telegram API. Please check your internet connection and try again.`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Registration & Receipt to Telegram";
+      }
+    }
+
+    function startOwnerApprovalCheck(regCode, studentName, sentMsgId) {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+      }
+
+      pollTimer = setInterval(async () => {
+        try {
+          const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUpdates`);
+          const json = await res.json();
+
+          if (!json.ok || !Array.isArray(json.result)) return;
+
+          for (const update of json.result) {
+            const msg = update.message;
+            if (!msg || !msg.text) continue;
+            if (String(msg.chat.id) !== String(OWNER_CHAT_ID)) continue;
+
+            const replyText = msg.text.trim().toLowerCase();
+            const codeLower = regCode.toLowerCase();
+
+            const repliedToSentMsg =
+              sentMsgId &&
+              msg.reply_to_message &&
+              Number(msg.reply_to_message.message_id) === Number(sentMsgId);
+
+            const repliedTextMentionsCode =
+              msg.reply_to_message &&
+              ((msg.reply_to_message.caption && msg.reply_to_message.caption.toLowerCase().includes(codeLower)) ||
+               (msg.reply_to_message.text && msg.reply_to_message.text.toLowerCase().includes(codeLower)));
+
+            const matchesThisRegistration =
+              repliedToSentMsg || repliedTextMentionsCode || replyText.includes(codeLower);
+
+            if (!matchesThisRegistration) continue;
+
+            if (replyText === "accept" || replyText.startsWith("accept")) {
+              clearInterval(pollTimer);
+
+              const saved = JSON.parse(localStorage.getItem("wb_pending_reg") || "{}");
+              saved.status = "accepted";
+              localStorage.setItem("wb_pending_reg", JSON.stringify(saved));
+
+              const statusBox = document.getElementById("statusBox");
+              statusBox.className = "status-box status-success";
+              statusBox.innerHTML =
+                `<strong>You successfully registered!</strong><br>` +
+                `Approved by Winners Bridge Education Training Center for <strong>${studentName}</strong> (${regCode}).`;
+
+              await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  chat_id: OWNER_CHAT_ID,
+                  text: `✅ Confirmed: <b>${studentName}</b> (${regCode}) — You successfully registered!`,
+                  parse_mode: "HTML"
+                })
+              });
+              break;
+            }
+
+            if (replyText === "reject" || replyText.startsWith("reject")) {
+              clearInterval(pollTimer);
+              const statusBox = document.getElementById("statusBox");
+              statusBox.className = "status-box status-rejected";
+              statusBox.innerHTML =
+                `<strong>Registration Not Approved (${regCode})</strong><br>` +
+                `Please check your payment receipt photo and contact the center or submit again.`;
+              break;
+            }
+          }
+        } catch (err) {
+          // Keep polling quietly if a temporary network error occurs
+        }
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
