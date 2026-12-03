@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. CEO &amp; Instructor - Winners Bridge Education Training Center</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Header Brand with Logo */
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .header-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #93c5fd;
+      background: #ffffff;
+    }
+
+    /* Hero Banner */
+    .team-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #0284c7 100%);
+      color: #ffffff;
+      padding: 38px 26px;
+      border-radius: 20px;
+      margin-bottom: 26px;
+      box-shadow: 0 14px 30px rgba(29, 78, 216, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+    }
+
+    .team-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1px solid rgba(191, 219, 254, 0.35);
+      letter-spacing: 0.5px;
+    }
+
+    .team-hero h1 {
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .team-hero p {
+      color: #eff6ff;
+      max-width: 780px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .motto-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .motto-pill {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(191, 219, 254, 0.45);
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: #ffffff;
+    }
+
+    .motto-pill strong {
+      color: #93c5fd;
+    }
+
+    /* Section Cards */
+    .profile-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 26px 24px;
+      border: 1px solid #dbeafe;
+      box-shadow: 0 8px 22px rgba(29, 78, 216, 0.07);
+      margin-bottom: 24px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .profile-card h2 {
+      color: #0f172a;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .profile-card p {
+      color: #334155;
+      font-size: 0.95rem;
+      line-height: 1.68;
+      margin-bottom: 14px;
+    }
+
+    /* Two-Column Grids */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .vm-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 26px 24px;
+      border: 1px solid #dbeafe;
+      border-top: 5px solid #2563eb;
+      box-shadow: 0 8px 22px rgba(29, 78, 216, 0.07);
+    }
+
+    .vm-card h2 {
+      color: #1e3a8a;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .vm-card p {
+      color: #334155;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    /* Styled Lists */
+    .blue-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .blue-list li {
+      position: relative;
+      padding: 8px 12px 8px 30px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      color: #1e293b;
+      font-size: 0.91rem;
+      line-height: 1.5;
+    }
+
+    .blue-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 11px;
+      top: 8px;
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+
+    .two-col-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .two-col-list li {
+      position: relative;
+      padding: 10px 14px 10px 32px;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      color: #1e293b;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .two-col-list li::before {
+      content: "•";
+      position: absolute;
+      left: 13px;
+      top: 8px;
+      color: #1d4ed8;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    /* Staff Cards */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .member-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      border: 1px solid #dbeafe;
+      border-top: 6px solid #1d4ed8;
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(29, 78, 216, 0.13);
+    }
+
+    .member-top {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .member-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 1.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px auto;
+      border: 3px solid #93c5fd;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.2);
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .member-card h3 {
+      color: #0f172a;
+      font-size: 1.38rem;
+      margin-bottom: 4px;
+    }
+
+    .member-subtitle {
+      color: #1d4ed8;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .member-highlights {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+
+    .member-highlights strong {
+      display: block;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .member-highlights ul {
+      margin-left: 18px;
+      color: #1e293b;
+      font-size: 0.89rem;
+    }
+
+    .member-highlights li {
+      margin-bottom: 5px;
+    }
+
+    /* Commitment & Closing Banner */
+    .commitment-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 30px 26px;
+      border-radius: 20px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      text-align: center;
+    }
+
+    .commitment-banner h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .commitment-banner p {
+      color: #e0f2fe;
+      max-width: 760px;
+      margin: 0 auto 14px auto;
+      font-size: 0.96rem;
+      line-height: 1.68;
+    }
+
+    .slogan-highlight {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #93c5fd;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .next-btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #1e3a8a;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .next-btn:hover {
+      background: #eff6ff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-box">
+        <img src="logo.png" alt="Winners Bridge Logo" class="header-logo" />
+        <span>WINNERS BRIDGE</span>
+      </a>
+      <nav>
+        <a href="index.html">1. Welcome</a>
+        <a href="about.html">2. About &amp; Courses</a>
+        <a href="register.html">3. Register</a>
+        <a href="fee.html">4. Paid Fee</a>
+        <a href="ceo.html" class="active">5. CEO &amp; Instructor</a>
+        <a href="motivation.html">6. Motivation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="team-hero">
+      <span class="team-kicker">INSTITUTIONAL PROFILE • LEADERSHIP &amp; FACULTY</span>
+      <h1>Winners Bridge Education Training Center</h1>
+      <p>
+        An educational and professional training institution committed to providing quality education, practical skills, and lifelong learning opportunities.
+      </p>
+      <div class="motto-bar">
+        <div class="motto-pill"><strong>Motto:</strong> Shaping Minds, Building Generations</div>
+        <div class="motto-pill"><strong>Slogan:</strong> Build Your Bridge to Success!</div>
+      </div>
+    </section>
+
+    <!-- 1. About Us -->
+    <section class="profile-card">
+      <span class="section-tag">1. ABOUT US</span>
+      <h2>Who We Are &amp; Core Training Areas</h2>
+      <p>
+        <strong>Winners Bridge Education Training Center</strong> is an educational and professional training institution committed to providing quality education, practical skills, and lifelong learning opportunities. The center focuses on developing students' language abilities, communication skills, and technological competencies.
+      </p>
+      <ul class="two-col-list">
+        <li>English Language Training</li>
+        <li>Arabic Language Training</li>
+        <li>Spoken English and Communication Skills</li>
+        <li>Grammar and Vocabulary Development</li>
+        <li>Practical Language Skills</li>
+      </ul>
+    </section>
+
+    <!-- 2. Vision & 3. Mission -->
+    <section class="two-col-grid">
+      <article class="vm-card">
+        <span class="section-tag">2. VISION</span>
+        <h2>Our Vision</h2>
+        <p>
+          To become a leading and recognized educational training center that empowers individuals with excellent language, communication, and practical skills, contributing to an educated, confident, and successful generation.
+        </p>
+      </article>
+
+      <article class="vm-card">
+        <span class="section-tag">3. MISSION</span>
+        <h2>Our Mission</h2>
+        <p>
+          Our mission is to provide accessible, high-quality, and practical education through effective teaching methods, qualified instructors, and a supportive learning environment.
+        </p>
+        <ul class="blue-list">
+          <li>Developing students' English and Arabic language proficiency.</li>
+          <li>Improving communication and public speaking skills.</li>
+          <li>Building students' confidence and creativity.</li>
+          <li>Promoting quality education and lifelong learning.</li>
+          <li>Preparing learners for academic, professional, and personal success.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 4. Goals and Objectives -->
+    <section class="profile-card">
+      <span class="section-tag">4. GOALS AND OBJECTIVES</span>
+      <h2>Institutional Goals &amp; Objectives</h2>
+      <ul class="two-col-list">
+        <li>To provide quality English and Arabic language education.</li>
+        <li>To develop students' speaking, listening, reading, and writing skills.</li>
+        <li>To improve learners' confidence and communication abilities.</li>
+        <li>To create opportunities for continuous learning and development.</li>
+        <li>To prepare students for higher education and employment opportunities.</li>
+        <li>To promote discipline, creativity, and positive behavior.</li>
+      </ul>
+    </section>
+
+    <!-- 5. CEO and His Role -->
+    <section class="profile-card">
+      <span class="section-tag">5. CEO AND HIS ROLE</span>
+      <h2>Executive Leadership &amp; Governance</h2>
+      <p>
+        The <strong>Chief Executive Officer (CEO)</strong> is the highest executive leader responsible for the overall management, administration, development, and strategic direction of the training center.
+      </p>
+      <ul class="two-col-list">
+        <li>Providing leadership and strategic direction.</li>
+        <li>Developing institutional policies and plans.</li>
+        <li>Supervising academic and administrative activities.</li>
+        <li>Managing institutional resources and finances.</li>
+        <li>Recruiting and supervising qualified teachers and staff.</li>
+        <li>Ensuring the quality of education and training.</li>
+        <li>Building partnerships and institutional relationships.</li>
+        <li>Monitoring institutional performance and development.</li>
+        <li>Representing the center in official meetings and activities.</li>
+      </ul>
+    </section>
+
+    <!-- 6. Management and Academic Staff -->
+    <section class="team-grid">
+      <!-- CEO & Instructor: Keneni Kemer -->
+      <article class="member-card">
+        <div>
+          <div class="member-top">
+            <div class="member-avatar">KK</div>
+            <span class="role-badge">6. MANAGEMENT &amp; ACADEMIC STAFF</span>
+            <h3>Keneni Kemer</h3>
+            <div class="member-subtitle">Founder, Chief Executive Officer (CEO) and Instructor</div>
+          </div>
+        </div>
+
+        <div class="member-highlights">
+          <strong>Responsibilities</strong>
+          <ul>
+            <li>Establishing and leading the institution.</li>
+            <li>Managing the overall activities of the center.</li>
+            <li>Planning and coordinating training programs.</li>
+            <li>Teaching and providing academic guidance.</li>
+            <li>Ensuring educational quality and institutional development.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Teacher / Instructor: Urjii Mohammad -->
+      <article class="member-card">
+        <div>
+          <div class="member-top">
+            <div class="member-avatar">UM</div>
+            <span class="role-badge">6. MANAGEMENT &amp; ACADEMIC STAFF</span>
+            <h3>Urjii Mohammad</h3>
+            <div class="member-subtitle">Teacher / Instructor</div>
+          </div>
+        </div>
+
+        <div class="member-highlights">
+          <strong>Responsibilities</strong>
+          <ul>
+            <li>Delivering lessons and training activities.</li>
+            <li>Preparing teaching materials and lesson plans.</li>
+            <li>Assessing students' academic progress.</li>
+            <li>Supporting students' learning and development.</li>
+            <li>Maintaining effective classroom management.</li>
+            <li>Contributing to the quality of education.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- 7. Our Commitment -->
+    <section class="commitment-banner">
+      <span class="team-kicker">7. OUR COMMITMENT</span>
+      <h3>Education Is the Bridge to Opportunity, Knowledge, and Success</h3>
+      <p>
+        At <strong>Winners Bridge Education Training Center</strong>, we believe that education is the bridge to opportunity, knowledge, and success. We don't just teach languages; we build confidence, develop skills, and prepare future generations.
+      </p>
+      <div class="slogan-highlight">WINNERS BRIDGE EDUCATION TRAINING CENTER — BUILD YOUR BRIDGE TO SUCCESS!</div>
+      <br />
+      <a href="motivation.html" class="next-btn">Continue to Motivation (Page 6)</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Winners Bridge Education Training Center. All rights reserved.</p>
+  </footer>
+</body>
+</html>

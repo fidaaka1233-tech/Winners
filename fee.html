@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Paid Fee - Winners Bridge Education Training Center</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Header Brand with Logo */
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .header-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #93c5fd;
+      background: #ffffff;
+    }
+
+    /* Top Hero */
+    .fee-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #0284c7 100%);
+      color: #ffffff;
+      padding: 36px 24px;
+      border-radius: 20px;
+      margin-bottom: 26px;
+      box-shadow: 0 14px 30px rgba(29, 78, 216, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+    }
+
+    .fee-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      border: 1px solid rgba(191, 219, 254, 0.35);
+    }
+
+    .fee-hero h1 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+    }
+
+    .fee-hero p {
+      color: #eff6ff;
+      max-width: 740px;
+      font-size: 0.96rem;
+    }
+
+    /* Reminder Notice Banner */
+    .due-alert {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-left: 6px solid #1d4ed8;
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      color: #0f172a;
+      display: none;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.08);
+    }
+
+    .due-alert.active {
+      display: block;
+    }
+
+    .due-alert.due-now {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      border-left-color: #d97706;
+      color: #78350f;
+    }
+
+    /* Layout Grid */
+    .fee-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .fee-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fee-card, .accounts-panel {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 26px;
+      border: 1px solid #dbeafe;
+      box-shadow: 0 8px 22px rgba(29, 78, 216, 0.08);
+    }
+
+    .fee-card h2, .accounts-panel h2 {
+      color: #1e3a8a;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: #0f172a;
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #1d4ed8;
+      background: #ffffff;
+    }
+
+    .preview-box {
+      margin-top: 10px;
+      display: none;
+      text-align: center;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px dashed #93c5fd;
+    }
+
+    .preview-box img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(29, 78, 216, 0.25);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Payment Account Cards */
+    .account-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #1d4ed8;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .account-box strong {
+      display: block;
+      color: #1e3a8a;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .account-box span {
+      display: block;
+      color: #0f172a;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .account-box small {
+      color: #475569;
+      font-size: 0.82rem;
+    }
+
+    /* Status Box */
+    .status-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .status-pending {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      display: block;
+    }
+
+    .status-success {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+      display: block;
+    }
+
+    .status-rejected {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      display: block;
+    }
+
+    .status-error {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-box">
+        <img src="logo.png" alt="Winners Bridge Logo" class="header-logo" />
+        <span>WINNERS BRIDGE</span>
+      </a>
+      <nav>
+        <a href="index.html">1. Welcome</a>
+        <a href="about.html">2. About & Courses</a>
+        <a href="register.html">3. Register</a>
+        <a href="fee.html" class="active">4. Paid Fee</a>
+        <a href="ceo.html">5. CEO & Instructor</a>
+        <a href="motivation.html">6. Motivation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="fee-hero">
+      <span class="fee-kicker">PAID FEE • 30-DAY CYCLE & 2 TO 8 MONTHS</span>
+      <h1>Paid Fee & Monthly Payment</h1>
+      <p>
+        Once a student completes 30 days of study, the next monthly fee is due and a reminder with the student's phone is sent to Telegram. Select 2nd to 8th Month, upload your receipt photo, and wait for owner approval.
+      </p>
+    </section>
+
+    <!-- 30-Day Monthly Due Check Banner -->
+    <div id="dueAlertBox" class="due-alert"></div>
+
+    <div class="fee-layout">
+      <!-- Fee Submission Form -->
+      <section class="fee-card">
+        <h2>Monthly Fee & Receipt Submission</h2>
+
+        <form id="feeForm" onsubmit="submitFee(event)">
+          <div class="form-group">
+            <label for="payerName">Name of Student (Full Name)</label>
+            <input type="text" id="payerName" placeholder="Enter student full name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="payerPhone">Student Phone</label>
+            <input type="tel" id="payerPhone" placeholder="e.g. 09..." required />
+          </div>
+
+          <div class="form-group">
+            <label for="monthOption">Payment Month (2 Month – 8 Month)</label>
+            <select id="monthOption" required>
+              <option value="">-- Select Month (2 – 8 Month) --</option>
+              <option value="2nd Month (2 Months)">2nd Month (2 Months)</option>
+              <option value="3rd Month (3 Months)">3rd Month (3 Months)</option>
+              <option value="4th Month (4 Months)">4th Month (4 Months)</option>
+              <option value="5th Month (5 Months)">5th Month (5 Months)</option>
+              <option value="6th Month (6 Months)">6th Month (6 Months)</option>
+              <option value="7th Month (7 Months)">7th Month (7 Months)</option>
+              <option value="8th Month (8 Months)">8th Month (8 Months)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="feeCourse">Course / Program</label>
+            <select id="feeCourse" required>
+              <option value="">-- Select Course --</option>
+              <option value="English Language Course">English Language Course</option>
+              <option value="Turkish Language Course">Turkish Language Course</option>
+              <option value="Arabic Language Course">Arabic Language Course</option>
+              <option value="Basic Computer Skills">Basic Computer Skills</option>
+              <option value="Other Development Courses">Other Development Courses</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="feeMethod">Paid Through (Telebirr / CBE / Bank Account)</label>
+            <select id="feeMethod" required>
+              <option value="">-- Select Payment Method --</option>
+              <option value="Telebirr">Telebirr</option>
+              <option value="CBE">CBE (Commercial Bank of Ethiopia)</option>
+              <option value="Bank Account">Bank Account</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="feeAmount">Amount Paid (ETB)</label>
+            <input type="number" id="feeAmount" placeholder="e.g. 500" min="1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="feeDate">Payment Date</label>
+            <input type="date" id="feeDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="feeReceipt">Receipt Photo (Take Photo / Upload Image)</label>
+            <input type="file" id="feeReceipt" accept="image/*" capture="environment" onchange="previewFeeReceipt(event)" required />
+            <div id="feePreviewBox" class="preview-box">
+              <img id="feePreviewImg" alt="Fee Receipt Preview" />
+            </div>
+          </div>
+
+          <button type="submit" id="feeSubmitBtn" class="submit-btn">Send Fee Receipt to Telegram</button>
+        </form>
+
+        <div id="feeStatusBox" class="status-box"></div>
+      </section>
+
+      <!-- Official Payment Channels -->
+      <aside class="accounts-panel">
+        <h2>Payment Channels & 30-Day Rule</h2>
+
+        <div class="account-box">
+          <strong>Telebirr</strong>
+          <span>Telebirr Number: 0925386501</span>
+          <small>Winners Bridge Education Training Center</small>
+        </div>
+
+        <div class="account-box">
+          <strong>CBE (Commercial Bank of Ethiopia)</strong>
+          <span>Account Number: 1000713538365</span>
+          <small>Winners Bridge Education Training Center</small>
+        </div>
+
+        <div class="account-box">
+          <strong>30-Day Completion Reminder</strong>
+          <span>Triggered When 30 Days Are Completed</span>
+          <small>After completing 30 days, a reminder with student phone is sent to Telegram for the next month fee.</small>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Winners Bridge Education Training Center. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const BOT_TOKEN = "9062681544:AAGK66hhGtDDSx4Gs6G-mSAEpanB3KL8ACA";
+    const OWNER_CHAT_ID = "8451247230";
+
+    let feePollTimer = null;
+
+    document.getElementById("feeDate").valueAsDate = new Date();
+
+    // Check if 30 days have been completed since registration or last fee payment
+    async function checkThirtyDayPaymentDue() {
+      const dueBox = document.getElementById("dueAlertBox");
+      const lastPaid = JSON.parse(localStorage.getItem("wb_last_fee") || "null");
+      const pendingReg = JSON.parse(localStorage.getItem("wb_pending_reg") || "null");
+
+      const referenceRecord = lastPaid || pendingReg;
+      if (!referenceRecord) return;
+
+      const startDateStr = lastPaid ? lastPaid.feeDate : pendingReg.regDate;
+      const studentName = lastPaid ? lastPaid.payerName : pendingReg.studentName;
+      const studentPhone = lastPaid ? lastPaid.payerPhone : (pendingReg.studentPhone || "N/A");
+      const course = lastPaid ? lastPaid.course : (pendingReg.course || "Course");
+
+      if (!startDateStr) return;
+
+      const startDate = new Date(startDateStr);
+      const today = new Date();
+      const diffTime = today.setHours(0, 0, 0, 0) - startDate.setHours(0, 0, 0, 0);
+      const daysCompleted = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+      if (studentName && !document.getElementById("payerName").value) {
+        document.getElementById("payerName").value = studentName;
+      }
+      if (studentPhone && studentPhone !== "N/A" && !document.getElementById("payerPhone").value) {
+        document.getElementById("payerPhone").value = studentPhone;
+      }
+
+      if (daysCompleted >= 30) {
+        dueBox.className = "due-alert active due-now";
+        dueBox.innerHTML =
+          `<strong>30 Days Completed — Next Month Fee Due (${daysCompleted} days):</strong> ` +
+          `Student <strong>${studentName}</strong> (Phone: <strong>${studentPhone}</strong>) has completed 30 days. Please select your next month (2nd – 8th Month) and attach your receipt photo.`;
+
+        const reminderKey = `wb_30days_notified_${studentName}_${startDateStr}`;
+        if (!localStorage.getItem(reminderKey)) {
+          localStorage.setItem(reminderKey, "sent");
+          try {
+            await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                chat_id: OWNER_CHAT_ID,
+                text:
+                  `⏰ <b>30 DAYS COMPLETED — FEE DUE</b>\n` +
+                  `━━━━━━━━━━━━━━━━━━\n` +
+                  `👤 <b>Student:</b> ${studentName}\n` +
+                  `📱 <b>Student Phone:</b> ${studentPhone}\n` +
+                  `📚 <b>Course:</b> ${course}\n` +
+                  `📅 <b>Days Completed:</b> ${daysCompleted} days (30-Day Cycle Reached)\n` +
+                  `━━━━━━━━━━━━━━━━━━\n` +
+                  `Reminder sent for owner & student phone (${studentPhone}): next month fee is due.`,
+                parse_mode: "HTML"
+              })
+            });
+          } catch (e) {
+            // Ignore if offline
+          }
+        }
+      } else {
+        const daysLeft = 30 - daysCompleted;
+        dueBox.className = "due-alert active";
+        dueBox.innerHTML =
+          `<strong>30-Day Study Cycle:</strong> <strong>${studentName}</strong> has completed <strong>${daysCompleted} of 30 days</strong> (${daysLeft} day(s) remaining before next monthly fee reminder).`;
+      }
+    }
+
+    checkThirtyDayPaymentDue();
+
+    function previewFeeReceipt(event) {
+      const file = event.target.files[0];
+      const previewBox = document.getElementById("feePreviewBox");
+      const previewImg = document.getElementById("feePreviewImg");
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImg.src = e.target.result;
+          previewBox.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        previewBox.style.display = "none";
+      }
+    }
+
+    async function submitFee(event) {
+      event.preventDefault();
+
+      const submitBtn = document.getElementById("feeSubmitBtn");
+      const statusBox = document.getElementById("feeStatusBox");
+
+      const payerName = document.getElementById("payerName").value.trim();
+      const payerPhone = document.getElementById("payerPhone").value.trim();
+      const monthOption = document.getElementById("monthOption").value;
+      const course = document.getElementById("feeCourse").value;
+      const method = document.getElementById("feeMethod").value;
+      const amount = document.getElementById("feeAmount").value.trim();
+      const feeDate = document.getElementById("feeDate").value;
+      const receiptFile = document.getElementById("feeReceipt").files[0];
+
+      if (!receiptFile) {
+        statusBox.className = "status-box status-error";
+        statusBox.innerHTML = "Please attach a payment receipt photo.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending Fee Receipt...";
+
+      const feeCode = "FEE-" + Math.floor(1000 + Math.random() * 9000);
+
+      const captionText =
+        `💳 <b>PAID FEE SUBMISSION</b>\n` +
+        `━━━━━━━━━━━━━━━━━━\n` +
+        `🆔 <b>Code:</b> <code>${feeCode}</code>\n` +
+        `👤 <b>Name of Student:</b> ${payerName}\n` +
+        `📱 <b>Student Phone:</b> ${payerPhone}\n` +
+        `🗓️ <b>Month Option:</b> ${monthOption}\n` +
+        `📚 <b>Course:</b> ${course}\n` +
+        `🏦 <b>Paid Through:</b> ${method}\n` +
+        `💰 <b>Amount:</b> ${amount} ETB\n` +
+        `📅 <b>Payment Date:</b> ${feeDate}\n` +
+        `━━━━━━━━━━━━━━━━━━\n` +
+        `Owner: Reply to this message with <code>accept</code> to approve.`;
+
+      try {
+        const formData = new FormData();
+        formData.append("chat_id", OWNER_CHAT_ID);
+        formData.append("photo", receiptFile);
+        formData.append("caption", captionText);
+        formData.append("parse_mode", "HTML");
+
+        const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (data.ok) {
+          const sentMsgId = data.result && data.result.message_id ? data.result.message_id : null;
+
+          localStorage.setItem("wb_last_fee", JSON.stringify({
+            feeCode,
+            payerName,
+            payerPhone,
+            monthOption,
+            course,
+            method,
+            amount,
+            feeDate
+          }));
+
+          statusBox.className = "status-box status-pending";
+          statusBox.innerHTML =
+            `<strong>Fee Receipt Sent (${feeCode}) — Waiting for Owner Approval</strong><br>` +
+            `Student: <strong>${payerName}</strong> | Phone: <strong>${payerPhone}</strong> | Period: <strong>${monthOption}</strong><br>` +
+            `Waiting for the owner to reply <strong>accept</strong> on Telegram...`;
+
+          document.getElementById("feeForm").reset();
+          document.getElementById("feeDate").valueAsDate = new Date();
+          document.getElementById("feePreviewBox").style.display = "none";
+
+          startFeeApprovalCheck(feeCode, payerName, payerPhone, monthOption, amount, sentMsgId);
+        } else {
+          statusBox.className = "status-box status-error";
+          statusBox.innerHTML =
+            `<strong>Failed to send receipt.</strong><br>` +
+            `Details: ${data.description || "Check your internet connection or bot settings."}`;
+        }
+      } catch (error) {
+        statusBox.className = "status-box status-error";
+        statusBox.innerHTML =
+          `<strong>Network Error:</strong> Could not reach Telegram API. Please check your internet connection.`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Fee Receipt to Telegram";
+      }
+    }
+
+    function startFeeApprovalCheck(feeCode, payerName, payerPhone, monthOption, amount, sentMsgId) {
+      if (feePollTimer) {
+        clearInterval(feePollTimer);
+      }
+
+      feePollTimer = setInterval(async () => {
+        try {
+          const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUpdates`);
+          const json = await res.json();
+
+          if (!json.ok || !Array.isArray(json.result)) return;
+
+          for (const update of json.result) {
+            const msg = update.message;
+            if (!msg || !msg.text) continue;
+            if (String(msg.chat.id) !== String(OWNER_CHAT_ID)) continue;
+
+            const replyText = msg.text.trim().toLowerCase();
+            const codeLower = feeCode.toLowerCase();
+
+            const repliedToSentMsg =
+              sentMsgId &&
+              msg.reply_to_message &&
+              Number(msg.reply_to_message.message_id) === Number(sentMsgId);
+
+            const repliedTextMentionsCode =
+              msg.reply_to_message &&
+              ((msg.reply_to_message.caption && msg.reply_to_message.caption.toLowerCase().includes(codeLower)) ||
+               (msg.reply_to_message.text && msg.reply_to_message.text.toLowerCase().includes(codeLower)));
+
+            const matchesThisFee =
+              repliedToSentMsg || repliedTextMentionsCode || replyText.includes(codeLower);
+
+            if (!matchesThisFee) continue;
+
+            if (replyText === "accept" || replyText.startsWith("accept")) {
+              clearInterval(feePollTimer);
+              const statusBox = document.getElementById("feeStatusBox");
+              statusBox.className = "status-box status-success";
+              statusBox.innerHTML =
+                `<strong>You successfully registered!</strong><br>` +
+                `Payment for <strong>${monthOption}</strong> (${amount} ETB — ${feeCode}) approved for <strong>${payerName}</strong> (${payerPhone}).`;
+
+              await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  chat_id: OWNER_CHAT_ID,
+                  text: `✅ Approved: <b>${payerName}</b> (${payerPhone}) — ${monthOption} (${amount} ETB) — You successfully registered!`,
+                  parse_mode: "HTML"
+                })
+              });
+              break;
+            }
+
+            if (replyText === "reject" || replyText.startsWith("reject")) {
+              clearInterval(feePollTimer);
+              const statusBox = document.getElementById("feeStatusBox");
+              statusBox.className = "status-box status-rejected";
+              statusBox.innerHTML =
+                `<strong>Payment Not Approved (${feeCode})</strong><br>` +
+                `Please check your receipt photo or contact the center.`;
+              break;
+            }
+          }
+        } catch (err) {
+          // Keep polling quietly
+        }
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
